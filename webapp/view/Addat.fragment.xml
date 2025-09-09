@@ -1,0 +1,40 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover initialFocus="email" contentWidth="500px" contentHeight="500px" showHeader="true" title="Addat {$count}" id="Addat">
+		<VBox>
+			<Table xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+				noDataText="Drop column list items here and columns in the area above" items="{/ADDAT_LOCollection}" id="A_LO_Items">
+				<items>
+					<ColumnListItem xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" type="Active" id="IDOC_AD"
+						detailPress="action"
+						action:wiring="\{'detailPress':\{'navigation':\{'routeName':'LPGETDATA_binded','keys':[\{'name':'VBELN','type':'Edm.String'\},\{'name':'POSNR','type':'Edm.String'\}]\}\}\}">
+						<cells>
+							<Text text="TXQLF" id="textA0"/>
+							<Text text="VALUE" id="textA2"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+				<columns>
+					<Column id="columnA0">
+						<header>
+							<Label text="{i18n>TXQLF}" id="labelA0"/>
+						</header>
+					</Column>
+					<Column id="columnA1">
+						<header>
+							<Label text="{i18n>VALUE}" id="labelA1"/>
+						</header>
+					</Column>
+				</columns>
+				<headerToolbar>
+					<Toolbar width="auto" id="toolbarA3">
+						<content>
+							<Button xmlns="sap.m" text="{i18n>add}" id="buttonA" activeIcon="sap-icon://add-activity" icon="sap-icon://add-activity" type="Emphasized"
+								press="onAddatAdd"/>
+						</content>
+					</Toolbar>
+				</headerToolbar>
+			</Table>
+		</VBox>
+		<content/>
+	</Popover>
+</core:FragmentDefinition>

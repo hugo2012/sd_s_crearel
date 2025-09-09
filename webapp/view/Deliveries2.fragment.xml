@@ -1,0 +1,75 @@
+
+	<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:smartTable="sap.ui.comp.smarttable" xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog id="deliveriesDialog" title="{i18n>DELIVERIES}" contentWidth="100%" contentHeight="100%">
+		<content>
+		<Table xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+				noDataText="Drop column list items here and columns in the area above" id="DELitems2">
+				<items>
+				
+				</items>
+				<columns>
+					<Column id="VBELN_H">
+						<header>
+							<Label text="{i18n>VBELN}" id="labelc0"/>
+						</header>
+					</Column>
+					<!--<Column id="LFART_H">-->
+					<!--	<header>-->
+					<!--		<Label text="{i18n>LFART}" id="labelc1"/>-->
+					<!--	</header>-->
+					<!--</Column>-->
+							<Column id="LFIMG_H">
+						<header>
+							<Label text="{i18n>LFIMG}" id="labelc2"/>
+						</header>
+					</Column>
+					<!--		<Column id="VRKME_H">-->
+					<!--	<header>-->
+					<!--		<Label text="{i18n>VRKME}" id="labelc3"/>-->
+					<!--	</header>-->
+					<!--</Column>-->
+							<Column id="ERDAT_H">
+						<header>
+							<Label text="{i18n>ERDAT}" id="labelc4"/>
+						</header>
+					</Column>
+							<Column id="KOMKZ_H">
+						<header>
+							<Label text="{i18n>KOMKZ}" id="labelc5"/>
+						</header>
+					</Column>
+							<Column id="VSEKZ_H">
+						<header>
+							<Label text="{i18n>VSEKZ}" id="labelc6"/>
+						</header>
+					</Column>
+							<Column id="WADAT_H">
+						<header>
+							<Label text="{i18n>WADAT}" id="labelc7"/>
+						</header>
+					</Column>
+					<!--		<Column id="SORTD_H">-->
+					<!--	<header>-->
+					<!--		<Label text="{i18n>SORTD}" id="labelc8"/>-->
+					<!--	</header>-->
+					<!--</Column>-->
+							<Column id="LIFFZ_H">
+						<header>
+							<Label text="{i18n>LIFFZ}" id="labelc9"/>
+						</header>
+					</Column>
+							<Column id="BSTNK_H">
+						<header>
+							<Label text="{i18n>BSTNK}" id="labelc10"/>
+						</header>
+					</Column>
+				</columns>
+				
+			</Table></content>
+		<endButton>
+			<Button text="{i18n>Close}" press="onCloseDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

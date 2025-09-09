@@ -1,0 +1,298 @@
+<mvc:View xmlns="sap.m" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc" width="100%"
+	controllerName="com.bosch.rb4r.sd.crerel.controller.Detail">
+	<semantic:SemanticPage id="detailPage" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}" headerExpanded="true"
+		headerPinnable="false">
+		<semantic:titleHeading>
+			<Title text="{i18n>VBELN}: {VBELN} ({POSNR})" level="H2"/>
+		</semantic:titleHeading>
+		<semantic:headerContent>
+			<FlexBox alignItems="Start" wrap="Wrap">
+				<items>
+					<Panel backgroundDesign="Transparent" id="HeaderBox0">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Sales Header"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<ObjectAttribute title="{i18n>VBELN}" text="{VBELN} {TXT_VBELN}"/>
+							<ObjectAttribute title="{i18n>AUART}" text="{AUART}"/>
+							<ObjectAttribute title="{i18n>KUNNR}" text="{KUNNR} {TXTAG}"/>
+							<ObjectAttribute title="{i18n>KUNWE}" text="{KUNWE} {TXTWE}"/>
+							<ObjectAttribute title="{i18n>BSTKD}" text="{BSTKD}"/>
+							<ObjectAttribute title="{i18n>BSTDK}"/>
+							<DatePicker xmlns="sap.m" id="picker0" dateValue="{BSTDK}" valueFormat="dd.MM.yyyy" displayFormat="dd.MM.yyyy" editable="false"/>
+						</content>
+					</Panel>
+					<Panel backgroundDesign="Transparent" id="HeaderBox1">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Sales Data"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<ObjectAttribute title="{i18n>VKORG}" text="{VKORG} {VTWEG} {SPART}"/>
+							<ObjectAttribute title="{i18n>AUGRU}" text="{AUGRU}"/>
+							<ObjectAttribute title="{i18n>KTEXT}" text="{KTEXT}"/>
+							<ObjectAttribute title="{i18n>IHREZ}" text="{IHREZ}"/>
+							<ObjectAttribute title="{i18n>FAKSK}" text="{FAKSK}"/>
+							<ObjectAttribute title="{i18n>PRSDT}" text="{path: 'PRSDT', formatter: '.formatter.dateFormatter'}"/>
+							<ObjectAttribute title="{i18n>ZTERM}" text="{ZTERM}"/>
+							<ObjectAttribute title="{i18n>INCO1}" text="{INCO1} {INCO2}"/>
+						</content>
+					</Panel>
+					<Panel backgroundDesign="Transparent" id="HeaderBox2">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Item Data"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<ObjectAttribute title="{i18n>ABLAD}" text="{ABLAD}"/>
+							<ObjectAttribute title="{i18n>EMPST}" text="{EMPST}"/>
+							<ObjectAttribute title="{i18n>LIFSK}" text="{LIFSK}"/>
+							<ObjectAttribute title="{i18n>IHREZ}" text="{IHREZ}"/>
+							<ObjectAttribute title="{i18n>VSART}" text="{VSART}"/>
+							<ObjectAttribute title="{i18n>ABRVW}" text="{ABRVW}"/>
+							<ObjectAttribute title="{i18n>KZAZU}" text="{KZAZU}"/>
+							<Button xmlns="sap.m" text="{i18n>DELIVERIES}" visible="false" id="deliveries2" press="openPopover"/>
+							<Button xmlns="sap.m" text="{i18n>DELIVERIES}" visible="{path: 'HASDELIVERIES', formatter: '.formatter.boolFormatter'}" id="deliveries" press="openDeliveriesDialog"/>
+						</content>
+					</Panel>
+					<Panel backgroundDesign="Transparent" id="HeaderBox3">
+						<content>
+							
+						</content>
+					</Panel>
+					<Panel backgroundDesign="Transparent" id="LPPOS">
+						
+						<content>
+							<ObjectAttribute title="{i18n>POSNR}" text="{POSNR}"/>
+							<ObjectAttribute title="{i18n>PSTYV}" text="{PSTYV}"/>
+							<ObjectAttribute title="{i18n>ABGRU}" text="{ABGRU}"/>
+							<ObjectAttribute title="{i18n>KDMAT}" text="{KDMAT}"/>
+							<ObjectAttribute title="{i18n>WERKS}" text="{WERKS}"/>
+							<ObjectAttribute title="{i18n>VSTEL}" text="{VSTEL}"/>
+							<ObjectAttribute title="{i18n>ROUTE}" text="{ROUTE}"/>
+							<ObjectAttribute title="{i18n>LABSG}" text="{LABSG}"/>
+							<ObjectAttribute title="{i18n>FABSG}" text="{FABSG}"/>
+						</content>
+					</Panel>
+				</items>
+			</FlexBox>
+		</semantic:headerContent>
+		<!--Semantic ShareMenu Buttons-->
+		<semantic:fullScreenAction>
+			<semantic:FullScreenAction id="enterFullScreen"
+				visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}" press=".toggleFullScreen"/>
+		</semantic:fullScreenAction>
+		<semantic:exitFullScreenAction>
+			<semantic:ExitFullScreenAction id="exitFullScreen"
+				visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}" press=".toggleFullScreen"/>
+		</semantic:exitFullScreenAction>
+		<semantic:content>
+			<HBox width="100%" id="hbox0" wrap="Wrap">
+				<items>
+					<VBox width="auto" direction="Column" id="vbox0">
+						<items>
+							<FlexBox alignItems="Start" id="LABKO">
+								<items>
+									<Panel headerText="{i18n>LAB_O}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<Button xmlns="sap.m" text="{i18n>ADDAT}" visible="{path: 'HASADDATLO', formatter: '.formatter.boolFormatter'}" id="addatlo"
+												press="openDialogAddat"/>
+											<Button xmlns="sap.m" text="{i18n>CREATE}" visible="{path: 'CREATABLELO', formatter: '.formatter.boolFormatter'}" id="createlo" press="openCreateDialog"/>
+											<List id="LAB_O">
+												<items/>
+											</List>
+											<List id="ADDAT_O" visible="false">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+					<VBox width="auto" direction="Column" id="vbox1">
+						<items>
+							<FlexBox alignItems="Start" id="LABKB">
+								<items>
+									<Panel headerText="{i18n>LAB_B}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<List id="LAB_B">
+												<items/>
+											</List>
+											<List id="ADDAT_B" visible="false">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+					<VBox width="auto" direction="Column" id="vbox2">
+						<items>
+							<FlexBox alignItems="Start" id="FABKO">
+								<items>
+									<Panel headerText="{i18n>FAB_O}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<Button xmlns="sap.m" text="{i18n>ADDAT}" visible="{path: 'HASADDATFO', formatter: '.formatter.boolFormatter'}" id="addatfo"
+												press="openDialogAddat"/>
+											<Button xmlns="sap.m" text="{i18n>CREATE}" visible="{path: 'CREATABLEFO', formatter: '.formatter.boolFormatter'}" id="createfo" press="openCreateLO"/>
+											<List noDataText="No items here" id="FAB_O">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+					<VBox width="auto" direction="Column" id="vbox3">
+						<items>
+							<FlexBox alignItems="Start" id="FABKB">
+								<items>
+									<Panel headerText="{i18n>FAB_B}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<Button xmlns="sap.m" text="{i18n>ADDAT}" visible="{path: 'HASADDATFB', formatter: '.formatter.boolFormatter'}" id="addatfb"
+												press="openDialogAddat"/>
+											<List noDataText="No items here" id="FAB_B">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+					<VBox width="auto" direction="Column" id="vbox4">
+						<items>
+							<FlexBox alignItems="Start" id="FRC">
+								<items>
+									<Panel headerText="{i18n>FRC_E}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<List noDataText="No items here" id="FRC_E">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+					<VBox width="auto" direction="Column" id="vbox5">
+						<items>
+							<FlexBox alignItems="Start" id="JIT">
+								<items>
+									<Panel headerText="{i18n>JIT_E}" backgroundDesign="Transparent" expandable="true"
+										expanded="{path: 'ABART', formatter: '.formatter.boolFormatter'}">
+										<content>
+											<ObjectAttribute title="{i18n>ABART}" text="{ABART}"/>
+											<ObjectAttribute title="{i18n>LABNK}" text="{LABNK}"/>
+											<ObjectAttribute title="{i18n>ABRDT}" text="{path: 'ABRDT', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRAB}" text="{path: 'ABRAB', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>ABRBI}" text="{path: 'ABRBI', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFDKD}" text="{path: 'LFDKD', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFNKD}" text="{LFNKD}"/>
+											<ObjectAttribute title="{i18n>WAGFZ}" text="{WAGFZ}"/>
+											<ObjectAttribute title="{i18n>LIFFZ}" text="{LIFFZ}"/>
+											<ObjectAttribute title="{i18n>ABEFZ}" text="{ABEFZ}"/>
+											<ObjectAttribute title="{i18n>FZDIF}" text="{FZDIF}"/>
+											<ObjectAttribute title="{i18n>ABHOR}" text="{path: 'ABHOR', formatter: '.formatter.dateFormatter'}"/>
+											<ObjectAttribute title="{i18n>LFMKD}" text="{LFMKD}"/>
+											<ObjectAttribute title="{i18n>DOCNUM}" text="{DOCNUM}"/>
+											<List noDataText="No items here" id="JIT_E">
+												<items/>
+											</List>
+										</content>
+									</Panel>
+								</items>
+							</FlexBox>
+						</items>
+					</VBox>
+				</items>
+			</HBox>
+		</semantic:content>
+		<semantic:closeAction>
+			<semantic:CloseAction id="exit" visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/endColumn/closeColumn}}"
+				press=".onCloseDetailPress"/>
+		</semantic:closeAction>
+	</semantic:SemanticPage>
+</mvc:View>

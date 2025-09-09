@@ -1,0 +1,146 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover initialFocus="email" contentWidth="auto" contentHeight="auto" showHeader="true" title="Create IDOC" id="CREATE">
+		<VBox>
+			<Panel xmlns="sap.m" width="auto" expandable="true" expanded="true" id="panel0">
+				<headerToolbar>
+					<Toolbar id="toolbar1">
+						<Title/>
+					</Toolbar>
+				</headerToolbar>
+				<content>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABART}" width="auto" id="ABART_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" value="{ABART}" id="ABART_I" width="auto" editable="false"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>LABNK}" width="auto" id="LABNK_L" required="true" labelFor="LABNK_I"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" value="{LABNK}" id="LABNK_I" width="auto" required="true"
+							liveChange="onLiveChangeInputValidate"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween" visible="false">
+						<Label text="{i18n>BSTDK}" width="auto" id="BSTDK_L"/>
+						<DatePicker xmlns="sap.m" id="BSTDK_P" displayFormat="Date"
+							value="{path: 'BSTDK', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABRDT}" width="auto" id="ABRDT_L" required="true" labelFor="ABRDT_P"/>
+						<DatePicker xmlns="sap.m" id="ABRDT_P" displayFormat="Date"
+							value="{path: 'ABRDT', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto" required="true" change="onLiveChangePickerValidate"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween" visible="false">
+						<Label text="{i18n>PRSDT}" width="auto" id="PRSDT_L"/>
+						<DatePicker xmlns="sap.m" id="PRSDT_P" displayFormat="Date"
+							value="{path: 'PRSDT', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABRAB}" width="auto" id="ABRAB_L"/>
+						<DatePicker xmlns="sap.m" id="ABRAB_P" displayFormat="Date"
+							value="{path: 'ABRAB', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABRBI}" width="auto" id="ABRBI_L"/>
+						<DatePicker xmlns="sap.m" id="ABRBI_P" displayFormat="Date"
+							value="{path: 'ABRBI', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>LFDKD}" width="auto" id="LFDKD_L"/>
+						<DatePicker xmlns="sap.m" id="LFDKD_P" displayFormat="Date"
+							value="{path: 'LFDKD', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: true}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>LFNKD}" width="auto" id="LFNKD_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" value="{LFNKD}" id="LFNKD_I" width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>WAGFZ}" width="auto" id="WAGFZ_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" editable="false" value="{path:'WAGFZ', type:'sap.ui.model.type.Integer'}" id="WAGFZ_I"
+							width="auto" type="Number"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>LIFFZ}" width="auto" id="LIFFZ_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" editable="false" value="{LIFFZ}" id="LIFFZ_I" width="auto" type="Number"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABEFZ}" width="auto" id="ABEFZ_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" editable="true" value="{ABEFZ}" id="ABEFZ_I" width="auto" type="Number"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>FZDIF}" width="auto" id="FZDIF_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" editable="false" value="{FZDIF}" id="FZDIF_I" width="auto" type="Number"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>ABHOR}" width="auto" id="ABHOR_L"/>
+						<DatePicker xmlns="sap.m" id="ABHOR_P" displayFormat="Date"
+							value="{path: 'ABHOR', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy', strictParsing: true , UTC: false}}"
+							width="auto"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>LFMKD}" width="auto" id="LFMKD_L"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" value="{LFMKD}" id="LFMKD_I" width="auto" type="Number"/>
+					</HBox>
+					<HBox alignItems="Baseline" wrap="Wrap" renderType="Bare" justifyContent="SpaceBetween">
+						<Label text="{i18n>DOCNUM}" width="auto" id="DOCNUM_L" required="false" labelFor="DOCNUM_I"/>
+						<Input xmlns:core="sap.ui.core" xmlns="sap.m" value="{DOCNUM}" id="DOCNUM_I" width="auto" required="false"
+							editable="false"/>
+					</HBox>
+				</content>
+			</Panel>
+			<Table xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+				noDataText="Drop column list items here and columns in the area above" items="{/LAB_OCollection}" id="RelItems">
+				<items>
+					<ColumnListItem xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" type="Active" id="IDOC_ET"
+						detailPress="action"
+						action:wiring="\{'detailPress':\{'navigation':\{'routeName':'LPGETDATA_binded','keys':[\{'name':'VBELN','type':'Edm.String'\},\{'name':'POSNR','type':'Edm.String'\}]\}\}\}">
+						<cells>
+							<Text text="b" id="text1"/>
+							<DatePicker xmlns="sap.m" id="EDATU_P" dateValue="{EDATU}" valueFormat="dd.MM.yyyy" displayFormat="dd.MM.yyyy" width="auto"/>
+							<Text text="b" id="text2"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+				<columns>
+					<Column id="column01">
+						<header>
+							<Label text="Remove" id="label01"/>
+						</header>
+					</Column>
+					<Column id="column0">
+						<header>
+							<Label text="{i18n>PRGBZ}" id="label0"/>
+						</header>
+					</Column>
+					<Column id="column1">
+						<header>
+							<Label text="{i18n>EDATU}" id="label1"/>
+						</header>
+					</Column>
+					<Column id="column2">
+						<header>
+							<Label text="{i18n>WMENG}" id="label2"/>
+						</header>
+					</Column>
+				</columns>
+				<headerToolbar>
+					<Toolbar width="auto" id="toolbar3">
+						<content>
+							<Button xmlns="sap.m" text="{i18n>add}" id="button0" activeIcon="sap-icon://add-activity" icon="sap-icon://add-activity" type="Emphasized"
+								press="onAdd"/>
+						</content>
+					</Toolbar>
+				</headerToolbar>
+			</Table>
+			<Toolbar width="auto" id="toolbar2">
+				<content>
+					<Button xmlns="sap.m" text="{i18n>CREATE}" id="button1" type="Accept" icon="sap-icon://cause" press="onCreate"/>
+					<Button xmlns="sap.m" text="{i18n>Close}" id="button2" type="Reject" icon="sap-icon://decline" press="onClose"/>
+				</content>
+			</Toolbar>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

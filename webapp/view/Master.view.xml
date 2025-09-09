@@ -1,0 +1,158 @@
+<mvc:View xmlns="sap.m" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc"
+	controllerName="com.bosch.rb4r.sd.crerel.controller.Master">
+	<semantic:SemanticPage id="masterPage" preserveHeaderStateOnScroll="true" toggleHeaderOnTitleClick="false">
+		<semantic:titleHeading>
+			<Title id="masterPageTitle" text="{masterView>/title}" level="H2"/>
+		</semantic:titleHeading>
+		<semantic:content>
+			<!-- For client side filtering add this to the items attribute: parameters: {operationMode: 'Client'}}" -->
+			<List id="list" width="auto" class="sapFDynamicPageAlignContent"
+				items="{ path: '/RV45SCollection', sorter: { path: 'VBELN', descending: false }, groupHeaderFactory: '.createGroupHeader' }"
+				busyIndicatorDelay="{masterView>/delay}" noDataText="{masterView>/noDataText}"
+				mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}" growing="true" growingScrollToLoad="true"
+				updateFinished=".onUpdateFinished" selectionChange=".onSelectionChange">
+				<headerToolbar>
+					<OverflowToolbar>
+						<SearchField id="searchField" showRefreshButton="true" tooltip="{i18n>masterSearchTooltip}" search=".onSearch" width="auto"
+							placeholder="VBELN">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectPosnr" tooltip="{i18n>masterSelectPosnrTooltip}" search=".onSelectPosnr" width="auto" placeholder="POSNR">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectBstnk" tooltip="{i18n>masterSelectBstnkTooltip}" search=".onSelectBstnk" width="auto" placeholder="BSTNK">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectKdmat" tooltip="{i18n>masterSelectKdmatTooltip}" search=".onSelectKdmat" width="auto" placeholder="KDMAT">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectKunnr" tooltip="{i18n>masterSelectKunnrTooltip}" search=".onSelectKunnr" width="auto" placeholder="KUNNR">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectKnref" tooltip="{i18n>masterSelectKnrefTooltip}" search=".onSelectKnref" width="auto" placeholder="KNREF">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectAblad" tooltip="{i18n>masterSelectAbladTooltip}" search=".onSelectAblad" width="auto" placeholder="ABLAD">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectAbrvw" tooltip="{i18n>masterSelectAbrvwTooltip}" search=".onSelectAbrvw" width="auto" placeholder="ABRVW">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectKtext" tooltip="{i18n>masterSelectKtextTooltip}" search=".onSelectKtext" width="auto" placeholder="KTEXT">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<SearchField id="selectKzabg" tooltip="{i18n>masterSelectKzabgTooltip}" search=".onSelectKzabg" width="auto" placeholder="KZABG">
+							<layoutData>
+								<OverflowToolbarLayoutData minWidth="150px" maxWidth="240px" shrinkable="true" priority="NeverOverflow"/>
+							</layoutData>
+						</SearchField>
+						<ToolbarSpacer/>
+						<Button id="sortButton" press=".onOpenViewSettings" icon="sap-icon://sort" type="Transparent"/>
+					</OverflowToolbar>
+				</headerToolbar>
+				<items>
+					<ObjectListItem type="Navigation" press=".onSelectionChange" title="{VBELN}, {KDMAT}, {KUNNR}, {POSNR}, {BSTNK}, {KNREF} "/>
+				</items>
+			</List>
+			<Table xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+				noDataText="Drop column list items here and columns in the area above" items="{/RV45SCollection}" id="table" itemPress="onTableItempressed">
+				<items>
+					<ColumnListItem xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" type="Navigation" id="item0"
+						detailPress="action"
+						action:wiring="\{'detailPress':\{'navigation':\{'routeName':'LPGETDATA_binded','keys':[\{'name':'VBELN','type':'Edm.String'\},\{'name':'POSNR','type':'Edm.String'\}]\}\}\}">
+						<cells>
+							<Text text="{VBELN}" id="text0"/>
+							<Text text="{KDMAT}" id="text1"/>
+							<Text text="{KUNNR}" id="text2"/>
+							<Text text="{POSNR}" id="text3"/>
+							<Text text="{BSTNK}" id="text4"/>
+							<Text text="{KNREF}" id="text5"/>
+							
+							<Text text="{ABLAD}" id="text6"/>
+							<Text text="{KTEXT}" id="text7"/>
+							
+							
+							
+						</cells>
+					</ColumnListItem>
+				</items>
+				<columns>
+					<Column id="column0">
+						<header>
+							<Label text="{i18n>VBELN}" id="label0"/>
+						</header>
+					</Column>
+					<Column id="column1">
+						<header>
+							<Label text="{i18n>KDMAT}" id="label1"/>
+						</header>
+					</Column>
+					<Column id="column2">
+						<header>
+							<Label text="{i18n>KUNNR}" id="label2"/>
+						</header>
+					</Column>
+					<Column id="column3">
+						<header>
+							<Label text="{i18n>POSNR}" id="label3"/>
+						</header>
+					</Column>
+					<Column id="column4">
+						<header>
+							<Label text="{i18n>BSTNK}" id="label4"/>
+						</header>
+					</Column>
+					<Column id="column5">
+						<header>
+							<Label text="{i18n>KNREF} " id="label5"/>
+						</header>
+					</Column>
+					<Column id="column6">
+						<header>
+							<Label text="{i18n>ABLAD} " id="label6"/>
+						</header>
+					</Column>
+					<Column id="column7">
+						<header>
+							<Label text="{i18n>KTEXT} " id="label7"/>
+						</header>
+					</Column>
+				</columns>
+				<headerToolbar>
+					<Toolbar width="100%" id="toolbar2">
+						<content>
+							<SearchField id="searchField10" showRefreshButton="true" tooltip="{i18n>masterSearchTooltip}" search=".onSearch" width="auto"
+								placeholder="{i18n>masterEBELNSearch}"></SearchField>
+							<SearchField id="selectPosnr2" tooltip="{i18n>masterSelectPosnrTooltip}" search=".onSelectPosnr" width="auto" placeholder="{i18n>masterPOSNRSearch}"></SearchField>
+							<SearchField id="selectBstnk2" tooltip="{i18n>masterSelectBstnkTooltip}" search=".onSelectBstnk" width="auto" placeholder="{i18n>masterBSTNKSearch}"></SearchField>
+							<SearchField id="selectKdmat2" tooltip="{i18n>masterSelectKdmatTooltip}" search=".onSelectKdmat" width="auto" placeholder="{i18n>masterKDMATSearch}"></SearchField>
+							<SearchField id="selectKunnr2" tooltip="{i18n>masterSelectKunnrTooltip}" search=".onSelectKunnr" width="auto" placeholder="{i18n>masterKUNNRSearch}"></SearchField>
+							<SearchField id="selectKnref2" tooltip="{i18n>masterSelectKnrefTooltip}" search=".onSelectKnref" width="auto" placeholder="{i18n>masterKNREFSearch}"></SearchField>
+							<SearchField id="selectAblad2" tooltip="{i18n>masterSelectAbladTooltip}" search=".onSelectAblad" width="auto" placeholder="{i18n>masterABLADSearch}"></SearchField>
+							<SearchField id="selectKtext2" tooltip="{i18n>masterSelectKtextTooltip}" search=".onSelectKtext" width="auto" placeholder="{i18n>masterKTEXTSearch}"></SearchField>
+							
+						</content>
+					</Toolbar>
+				</headerToolbar>
+			</Table>
+		</semantic:content>
+	</semantic:SemanticPage>
+</mvc:View>

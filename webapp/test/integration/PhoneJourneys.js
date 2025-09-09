@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/test/Opa5","./arrangements/Startup","./NavigationJourneyPhone","./NotFoundJourneyPhone"],function(e,n){"use strict";e.extendConfig({arrangements:new n,viewNamespace:"com.bosch.rb4r.sd.crerel.view.",autoWait:true})});
